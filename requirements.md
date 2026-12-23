@@ -1,17 +1,13 @@
 # Requirements
 
 ## Product purpose
-Build an original, responsive storefront prototype for Indian players to browse BGMI UC and Free Fire diamond top-ups. The flow takes inspiration from the reference site's denomination-and-player-ID purchase journey without copying its layout or branding.
+Provide an original, responsive Indian storefront prototype for BGMI UC and Free Fire diamond products, with a pack-selection and Player ID review flow inspired by—but not copied from—the supplied top-up store reference.
 
-## User-facing experience
-- Present separate BGMI and Free Fire product selection states on the storefront.
-- Show selectable UC/diamond packages and INR demo prices with the chosen package summarized.
-- Collect only the game's Player ID in the browser prototype and let the player review the order details.
-- Include a QR-style checkout preview, clearly marked as a non-functional placeholder with no real payee, payment confirmation, or fulfillment.
-- Use a unique Neon Dropzone direction: graphite surfaces, electric-lime accents, bold gaming typography, and responsive mobile-first layout.
+## Current requested experience
+Show distinct BGMI and Free Fire package states, selectable denominations, an order summary, and Player ID input. Use the Neon Dropzone visual direction: graphite surfaces, electric-lime accents, bold gaming typography, and mobile-first responsive layout. The checkout displays a scannable, amount-free UPI QR generated for the owner-provided VPA `suraj41999@fam`, with the VPA visible and copyable. The QR panel warns customers not to pay until rates and fulfillment are confirmed.
 
-## Boundaries and assumptions
-- Catalog packages and prices are illustrative only; actual product availability, price, taxes, delivery timing, terms, and merchant identity are not supplied.
-- No real payment, QR destination, payment status check, order storage, product fulfillment, user account, or customer-data backend is configured.
-- Do not imply affiliation with BGMI, Krafton, Free Fire, or Garena.
-- The storefront is a preview/prototype, not ready to accept payments or fulfill orders.
+## Pricing and offer
+The existing displayed INR prices are still provisional and must not be represented as validated merchant prices. The owner has asked for an extra 460 with every BGMI pack, but the intended unit is unconfirmed: BGMI sells UC, while Free Fire sells diamonds. Keep the offer unapplied until the owner confirms whether the requested bonus is 460 UC per pack or a different item/quantity. Free Fire price/denominations also require confirmation before removing provisional price indicators.
+
+## Operational boundaries
+The static website has no payment processing, amount-specific QR generation, payment-status verification, order persistence, fulfillment automation, accounts, or customer-data backend. The UPI QR only opens a payment intent to the supplied VPA with no amount embedded. Do not imply affiliation with KRAFTON/BGMI or Garena/Free Fire. No funds are transferred by this project.

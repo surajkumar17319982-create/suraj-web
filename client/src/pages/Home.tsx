@@ -4,6 +4,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   BadgeCheck,
+  Copy,
   ChevronDown,
   CircleHelp,
   Gamepad2,
@@ -88,6 +89,7 @@ export default function Home() {
   const [playerIdError, setPlayerIdError] = useState("");
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [vpaCopied, setVpaCopied] = useState(false);
   const selectedPack = useMemo(
     () => game.packs.find((pack) => pack.id === selectedPackId) ?? game.packs[0],
     [game, selectedPackId],
@@ -109,6 +111,16 @@ export default function Home() {
     }
     setPlayerIdError("");
     setCheckoutOpen(true);
+  };
+
+  const copyVpa = async () => {
+    try {
+      await navigator.clipboard.writeText("suraj41999@fam");
+      setVpaCopied(true);
+      window.setTimeout(() => setVpaCopied(false), 1600);
+    } catch {
+      setVpaCopied(false);
+    }
   };
 
   return (
@@ -228,9 +240,13 @@ export default function Home() {
           <h2 id="checkout-title">Review your <em>drop.</em></h2>
           <p className="modal-lede">This is a visual preview only. Nothing will be charged or delivered.</p>
           <div className="modal-order-card"><div className="modal-game-image"><img src={game.art} alt="" /></div><div className="modal-order-copy"><small>{game.short} · {game.currency}</small><strong>{selectedPack.amount} {selectedPack.bonus}</strong><span>Player ID: {playerId.trim()}</span></div><div className="modal-price">{money(selectedPack.price)}<small>DEMO</small></div></div>
-          <div className="payment-preview-head"><span><ScanLine size={16} /> UPI QR PAYMENT</span><b>NOT CONNECTED</b></div>
-          <div className="qr-placeholder" aria-label="Non-functional QR preview, do not scan"><div className="qr-pattern" aria-hidden="true">{demoRows.map((row, r) => [...row].map((bit, c) => <i key={`${r}-${c}`} className={bit === "1" ? "on" : ""} />))}</div><span className="qr-stamp">DEMO<br />ONLY</span></div>
-          <div className="qr-warning"><LockKeyhole size={15} /><span>No real UPI ID or payee is set. <strong>Do not scan or send payment.</strong></span></div>
+          <div className="payment-preview-head"><span><ScanLine size={16} /> UPI QR PAYMENT</span><b>AMOUNT NOT ENCODED</b></div>
+          <div className="qr-suite">
+            <div className="qr-frame"><span className="qr-frame-corner corner-tl" /><span className="qr-frame-corner corner-tr" /><span className="qr-frame-corner corner-bl" /><span className="qr-frame-corner corner-br" /><img className="upi-qr-image" src="/assets/suraj-upi-qr.png" alt="Scannable UPI QR for suraj41999@fam; no amount is encoded" /></div>
+            <div className="qr-payee"><span>PAYEE UPI ID</span><div className="upi-id-row"><code>suraj41999@fam</code><button type="button" onClick={copyVpa} aria-label="Copy UPI ID"><Copy size={13} /> {vpaCopied ? "COPIED" : "COPY"}</button></div></div>
+            <div className="qr-network">SCAN WITH A UPI APP <span>·</span> BHIM · BANK APPS</div>
+          </div>
+          <div className="qr-warning"><LockKeyhole size={15} /><span>QR mein amount nahi hai. <strong>Prices aur top-up fulfilment confirm hone tak payment na karein.</strong></span></div>
           <div className="modal-buttons"><button className="modal-back" onClick={() => setCheckoutOpen(false)}>Go back and edit</button><button className="modal-disabled" disabled aria-disabled="true">Payment unavailable <LockKeyhole size={14} /></button></div>
         </section>
       </div>}

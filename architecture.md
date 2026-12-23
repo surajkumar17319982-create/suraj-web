@@ -1,24 +1,13 @@
 # Architecture & Design
 
 ## Product architecture
-A client-only React/Vite storefront runs on the existing static Webdev runtime. The existing React app structure is retained; the homepage keeps game selection, package selection, Player ID entry, order summary, and demo QR preview in local component state. No server, database, persistence, authentication, checkout provider, or payment integration is enabled. `public/manus-routes.json` documents the home route. The existing static build/start configuration is retained.
+A client-only React/Vite storefront runs on the existing static Webdev runtime. The homepage keeps game selection, package selection, Player ID entry and order review in browser state. A committed, locally generated PNG encodes the owner-provided UPI URI with VPA `suraj41999@fam` and INR currency but no amount; the modal presents that scannable code and a copyable VPA. It does not verify the recipient name, construct an amount-specific intent, detect payment, store orders, or trigger fulfillment. Server, database and checkout-provider resources remain disabled. `client/public/manus-routes.json` documents the home route.
 
 ## Design direction — Neon Dropzone
-- **Movement:** contemporary esports editorial, using sharp panel cuts and kinetic HUD details rather than copying SEAGM's commerce layout.
-- **Principles:** make the next action obvious; treat useful game/package data as the visual focus; keep mobile checkout compact; clearly distinguish preview features from real services.
-- **Color:** deep graphite/blue-black grounds the page, warm off-white carries reading surfaces, and electric lime marks active choices and calls to action. Small muted amber details add a restrained Indian gaming-market cue.
-- **Layout:** asymmetrical wide hero followed by a two-column shop dashboard on desktop, collapsing into a vertical mobile flow; the summary stays clearly visible near the package chooser.
-- **Signature elements:** a segmented lime status rail, angled pixel/reticle motifs, and concise status chips.
-- **Interaction:** direct selection feedback; compact animated selection highlight; form validation before opening a checkout-preview dialog; obvious route back to edit selections.
-- **Animation:** subtle background drift and short opacity/translate transitions only; honor `prefers-reduced-motion` and avoid performance-heavy effects.
-- **Typography:** Rajdhani for display/headings, system sans for body and UI, with clear numerical prices.
-- **Brand essence:** a quick, sharp top-up stop for Indian mobile gamers; energetic, straightforward, gamer-first.
-- **Brand voice:** short, confident, helpful. Example lines: “Load up. Drop in.” and “Pick a pack, enter your Player ID, review your demo order.”
-- **Wordmark:** custom two-slash S-shaped lime mark alongside SURAj / TOP-UP wordmark; not an imitation of game marks.
-- **Ownable color:** electric lime `#B7F34A`.
+Contemporary esports editorial design with sharp panel cuts and kinetic HUD details rather than a copied commerce layout. Deep graphite anchors the experience; warm off-white keeps information readable; electric lime identifies selections and calls to action. Use the asymmetrical hero and compact desktop purchase dashboard, then collapse into a vertical mobile flow. Keep package data legible, interactions direct, and animations short and reduced-motion-aware. Typography pairs Rajdhani display headings with DM Sans body text. The brand voice is concise and gamer-first; the custom lime mark and SURAJ DROP wordmark are independent of game marks.
 
 ## Assets and content
-A custom panoramic, non-branded game-arena illustration is used only in the hero. Product cards are rendered as precise HTML/CSS UI, not baked text in images. Product/game names are used descriptively; no official game marks or affiliation claims are added.
+The hero uses original, non-branded arena art when available, with local BGMI art fallback. Product/game names are descriptive only. The generated UPI QR is a payment intent to the provided VPA; all prices in the current catalog remain provisional until confirmed. The 460-unit BGMI bonus is not applied yet because BGMI's currency is UC, not diamonds, and the intended offer wording needs confirmation.
 
 ## Operational constraints
-The preview has demo INR price points and a graphic QR placeholder that cannot be scanned or paid. Order data stays in browser memory and is not sent to a server. Before real launch, the owner must provide verified prices, merchant/payee details, payment integration and confirmation handling, fulfillment process, support contact, and legal/terms content.
+QR scans initiate a blank-amount UPI intent only; no payment provider or recipient-name verification is connected. The preview does not confirm payments or fulfill top-ups. Before a public sale, confirm every final merchant price/offer, recipient display name, payment confirmation process, fulfillment source, support details and terms.
