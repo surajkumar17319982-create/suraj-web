@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 
 type GameKey = "bgmi" | "freefire";
-type Pack = { id: string; amount: string; bonus: string; price: number; label?: string };
+type Pack = { id: string; amount: string; bonus: string; price: number | null; label?: string };
 type Game = {
   key: GameKey;
   short: string;
@@ -38,12 +38,12 @@ const games: Game[] = [
     art: "/assets/bgmi-art.jpg",
     subtitle: "UC top-up · India",
     packs: [
-      { id: "b-60", amount: "60", bonus: "UC", price: 89 },
-      { id: "b-325", amount: "325", bonus: "UC", price: 449, label: "POPULAR" },
-      { id: "b-660", amount: "660", bonus: "UC", price: 899 },
-      { id: "b-1800", amount: "1,800", bonus: "UC", price: 2199 },
-      { id: "b-3850", amount: "3,850", bonus: "UC", price: 4499 },
-      { id: "b-8100", amount: "8,100", bonus: "UC", price: 8999 },
+      { id: "b-60", amount: "60 + 6", bonus: "UC", price: 75 },
+      { id: "b-300", amount: "300 + 60", bonus: "UC", price: 380, label: "POPULAR" },
+      { id: "b-600", amount: "600 + 120", bonus: "UC", price: 750 },
+      { id: "b-1500", amount: "1,500 + 450", bonus: "UC", price: 1900 },
+      { id: "b-3000", amount: "3,000 + 1,050", bonus: "UC", price: 3800 },
+      { id: "b-6000", amount: "6,000 + 2,400", bonus: "UC", price: 7500 },
     ],
   },
   {
@@ -54,33 +54,17 @@ const games: Game[] = [
     art: "/assets/free-fire-art.png",
     subtitle: "Diamond top-up · India",
     packs: [
-      { id: "f-100", amount: "100", bonus: "Diamonds", price: 89 },
-      { id: "f-310", amount: "310", bonus: "Diamonds", price: 249, label: "POPULAR" },
-      { id: "f-520", amount: "520", bonus: "Diamonds", price: 399 },
-      { id: "f-1060", amount: "1,060", bonus: "Diamonds", price: 799 },
-      { id: "f-2180", amount: "2,180", bonus: "Diamonds", price: 1599 },
-      { id: "f-5600", amount: "5,600", bonus: "Diamonds", price: 3999 },
+      { id: "f-100", amount: "100", bonus: "Diamonds", price: null },
+      { id: "f-310", amount: "310", bonus: "Diamonds", price: null, label: "POPULAR" },
+      { id: "f-520", amount: "520", bonus: "Diamonds", price: null },
+      { id: "f-1060", amount: "1,060", bonus: "Diamonds", price: null },
+      { id: "f-2180", amount: "2,180", bonus: "Diamonds", price: null },
+      { id: "f-5600", amount: "5,600", bonus: "Diamonds", price: null },
     ],
   },
 ];
 
-const money = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
-const demoRows = [
-  "1111111001011",
-  "1000001010010",
-  "1011101011101",
-  "1011101000100",
-  "1011101010111",
-  "1000001011001",
-  "1111111010101",
-  "0001000101010",
-  "1101011100101",
-  "0010110011010",
-  "1111111011100",
-  "1000001000111",
-  "1011101010101",
-];
-
+const money = (amount: number | null) => amount === null ? "Price pending" : `₹${amount.toLocaleString("en-IN")}`;
 export default function Home() {
   const [gameKey, setGameKey] = useState<GameKey>("bgmi");
   const game = games.find((item) => item.key === gameKey) ?? games[0];
@@ -125,7 +109,7 @@ export default function Home() {
 
   return (
     <div className="storefront">
-      <div className="announcement"><span className="announcement-dot" /> PREVIEW BUILD <span className="announcement-divider">/</span> DEMO PRICES · NO LIVE PAYMENTS</div>
+      <div className="announcement"><span className="announcement-dot" /> PREVIEW BUILD <span className="announcement-divider">/</span> BGMI BASE RATES · FREE FIRE PRICE PENDING</div>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Suraj Top Up home">
           <span className="brand-mark"><span /><span /><span /></span>
@@ -160,13 +144,13 @@ export default function Home() {
           <div className="fact-item"><span className="fact-icon"><Gamepad2 size={16} /></span><span><strong>2 games</strong><small>One quick shop</small></span></div>
           <div className="fact-item"><span className="fact-icon"><Zap size={16} /></span><span><strong>Simple flow</strong><small>Choose · ID · review</small></span></div>
           <div className="fact-item"><span className="fact-icon"><ShieldCheck size={16} /></span><span><strong>Preview only</strong><small>No money collected</small></span></div>
-          <div className="facts-right">DEMO PRICE LIST <span>—</span> NOT FOR PURCHASE</div>
+          <div className="facts-right">REFERENCE PRICES <span>—</span> FF PRICE PENDING</div>
         </section>
 
         <section className="store-section" id="store">
           <div className="section-heading">
             <div><div className="eyebrow dark-eyebrow"><span className="eyebrow-dash" /> THE DROP MENU</div><h2>Choose your <em>loadout.</em></h2></div>
-            <div className="section-aside">Pick a game to see its demo packs.<br />Your Player ID stays in this browser preview.</div>
+            <div className="section-aside">Pick a game to see its available pack tiers.<br />Your Player ID stays in this browser preview.</div>
           </div>
 
           <div className="shop-layout">
@@ -194,12 +178,13 @@ export default function Home() {
                     {pack.label && <span className="pack-badge">{pack.label}</span>}
                     <span className="pack-token"><span className="token-glyph">✦</span><strong>{pack.amount}</strong></span>
                     <span className="pack-unit">{pack.bonus}</span>
-                    <span className="pack-price">{money(pack.price)} <small>DEMO</small></span>
+                    <span className="pack-offer">+460 BONUS {game.currency.toUpperCase()}</span>
+                    <span className="pack-price">{money(pack.price)} <small>{pack.price === null ? "PENDING" : "BASE RATE"}</small></span>
                     <span className="pack-select-mark" aria-hidden="true">{selectedPackId === pack.id ? "✓" : "+"}</span>
                   </button>
                 ))}
               </div>
-              <div className="demo-price-note"><span className="tiny-lime-dot" /> Sample price only — final rates and availability are not set.</div>
+              <div className="demo-price-note"><span className="tiny-lime-dot" />{game.key === "bgmi" ? " BGMI reference rates from Swag; confirm before launch." : " Free Fire pack sizes are indicative; price/source pending."}</div>
             </div>
 
             <aside className="order-panel">
@@ -208,11 +193,11 @@ export default function Home() {
                 <label className="field-label" htmlFor="player-id">{game.short} Player ID</label>
                 <div className={`player-input-wrap ${playerIdError ? "has-error" : ""}`}><input id="player-id" type="text" inputMode="text" autoComplete="off" maxLength={32} value={playerId} onChange={(event) => { setPlayerId(event.target.value); setPlayerIdError(""); }} placeholder="Enter your Player ID" aria-describedby={playerIdError ? "player-error" : "player-hint"} /><span className="id-prefix">ID</span></div>
                 {playerIdError ? <div className="field-error" id="player-error">{playerIdError}</div> : <div className="field-hint" id="player-hint">Double-check before you continue. No password needed.</div>}
-                <div className="summary-title">YOUR PICK <span>DEMO SUMMARY</span></div>
-                <div className="summary-line"><span>{game.short} {selectedPack.amount} {game.currency}</span><strong>{money(selectedPack.price)}</strong></div>
+                <div className="summary-title">YOUR PICK <span>ORDER SUMMARY</span></div>
+                <div className="summary-line"><span>{game.short} {selectedPack.amount} {game.currency} + 460 bonus {game.currency}</span><strong>{money(selectedPack.price)}</strong></div>
                 <div className="summary-line muted-line"><span>Taxes & final fees</span><strong>Not calculated</strong></div>
-                <div className="summary-total"><span>Estimated total <small>DEMO</small></span><strong>{money(selectedPack.price)}</strong></div>
-                <button className="checkout-button" type="submit">Review demo order <ArrowRight size={17} /></button>
+                <div className="summary-total"><span>Estimated total <small>{selectedPack.price === null ? "PENDING" : "BASE"}</small></span><strong>{money(selectedPack.price)}</strong></div>
+                <button className="checkout-button" type="submit">Review order <ArrowRight size={17} /></button>
                 <div className="secure-note"><LockKeyhole size={13} /> Preview only — this will not charge you</div>
               </form>
             </aside>
@@ -222,16 +207,16 @@ export default function Home() {
         <section className="steps-section" id="how-it-works">
           <div className="steps-title"><div className="eyebrow dark-eyebrow"><span className="eyebrow-dash" /> THREE MOVES</div><h2>Easy as <em>GG.</em></h2><p>This prototype shows the shopping flow.<br />No top-ups or payments are processed.</p></div>
           <div className="steps-list">
-            <div className="step-row"><span className="step-number">01</span><span className="step-icon"><Gamepad2 size={20} /></span><div><strong>Choose the game</strong><p>BGMI or Free Fire. Then pick the demo pack you want.</p></div><ArrowUpRight className="step-arrow" size={17} /></div>
+            <div className="step-row"><span className="step-number">01</span><span className="step-icon"><Gamepad2 size={20} /></span><div><strong>Choose the game</strong><p>BGMI or Free Fire. Then pick the pack you want.</p></div><ArrowUpRight className="step-arrow" size={17} /></div>
             <div className="step-row"><span className="step-number">02</span><span className="step-icon"><BadgeCheck size={20} /></span><div><strong>Enter your Player ID</strong><p>Use your in-game ID only. Never share a password.</p></div><ArrowUpRight className="step-arrow" size={17} /></div>
-            <div className="step-row"><span className="step-number">03</span><span className="step-icon"><ScanLine size={20} /></span><div><strong>Review the preview</strong><p>The QR screen is a placeholder. Don't scan or send money.</p></div><ArrowUpRight className="step-arrow" size={17} /></div>
+            <div className="step-row"><span className="step-number">03</span><span className="step-icon"><ScanLine size={20} /></span><div><strong>Review the preview</strong><p>The QR opens your UPI app. Do not pay until rates and delivery are confirmed.</p></div><ArrowUpRight className="step-arrow" size={17} /></div>
           </div>
         </section>
 
-        <section className="help-strip" id="help"><div className="help-icon"><Headphones size={19} /></div><div><strong>Need a hand?</strong><span>This demo has no live support or order system yet.</span></div><a href="#store">Back to packs <ArrowUpRight size={15} /></a></section>
+        <section className="help-strip" id="help"><div className="help-icon"><Headphones size={19} /></div><div><strong>Need a hand?</strong><span>No live support or order system is connected yet.</span></div><a href="#store">Back to packs <ArrowUpRight size={15} /></a></section>
       </main>
 
-      <footer className="site-footer"><a className="footer-brand" href="#top"><span className="brand-mark small-mark"><span /><span /><span /></span><strong>SURAJ<span>DROP</span></strong></a><p>Independent storefront preview. BGMI and Free Fire are trademarks of their respective owners; this demo is not affiliated with them.</p><div className="footer-meta"><span>© 2026 SURAJ DROP</span><span>DEMO MODE <span className="tiny-lime-dot" /></span></div></footer>
+      <footer className="site-footer"><a className="footer-brand" href="#top"><span className="brand-mark small-mark"><span /><span /><span /></span><strong>SURAJ<span>DROP</span></strong></a><p>Independent storefront preview; BGMI and Free Fire are trademarks of their respective owners. Not affiliated with either publisher.</p><div className="footer-meta"><span>© 2026 SURAJ DROP</span><span>PREVIEW ONLY <span className="tiny-lime-dot" /></span></div></footer>
 
       {checkoutOpen && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setCheckoutOpen(false); }}>
         <section className="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
@@ -239,7 +224,7 @@ export default function Home() {
           <div className="modal-kicker"><span className="eyebrow-dash" /> ORDER PREVIEW · NOT A REAL ORDER</div>
           <h2 id="checkout-title">Review your <em>drop.</em></h2>
           <p className="modal-lede">This is a visual preview only. Nothing will be charged or delivered.</p>
-          <div className="modal-order-card"><div className="modal-game-image"><img src={game.art} alt="" /></div><div className="modal-order-copy"><small>{game.short} · {game.currency}</small><strong>{selectedPack.amount} {selectedPack.bonus}</strong><span>Player ID: {playerId.trim()}</span></div><div className="modal-price">{money(selectedPack.price)}<small>DEMO</small></div></div>
+          <div className="modal-order-card"><div className="modal-game-image"><img src={game.art} alt="" /></div><div className="modal-order-copy"><small>{game.short} · {game.currency}</small><strong>{selectedPack.amount} {selectedPack.bonus} + 460 bonus {game.currency}</strong><span>Player ID: {playerId.trim()}</span></div><div className="modal-price">{money(selectedPack.price)}<small>{selectedPack.price === null ? "PENDING" : "BASE RATE"}</small></div></div>
           <div className="payment-preview-head"><span><ScanLine size={16} /> UPI QR PAYMENT</span><b>AMOUNT NOT ENCODED</b></div>
           <div className="qr-suite">
             <div className="qr-frame"><span className="qr-frame-corner corner-tl" /><span className="qr-frame-corner corner-tr" /><span className="qr-frame-corner corner-bl" /><span className="qr-frame-corner corner-br" /><img className="upi-qr-image" src="/assets/suraj-upi-qr.png" alt="Scannable UPI QR for suraj41999@fam; no amount is encoded" /></div>

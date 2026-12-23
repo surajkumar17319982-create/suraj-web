@@ -1,13 +1,7 @@
 # Requirements
 
-## Product purpose
-Provide an original, responsive Indian storefront prototype for BGMI UC and Free Fire diamond products, with a pack-selection and Player ID review flow inspired by—but not copied from—the supplied top-up store reference.
+Build an original, responsive Indian storefront prototype for BGMI UC and Free Fire diamond top-ups, inspired by the supplied checkout flow but not copying its branding or layout. Keep the approved Neon Dropzone visual direction: graphite surfaces, electric-lime accents, crisp pack cards and mobile-first layout.
 
-## Current requested experience
-Show distinct BGMI and Free Fire package states, selectable denominations, an order summary, and Player ID input. Use the Neon Dropzone visual direction: graphite surfaces, electric-lime accents, bold gaming typography, and mobile-first responsive layout. The checkout displays a scannable, amount-free UPI QR generated for the owner-provided VPA `suraj41999@fam`, with the VPA visible and copyable. The QR panel warns customers not to pay until rates and fulfillment are confirmed.
+Every selectable BGMI pack should show an additional +460 bonus UC; every Free Fire pack should show +460 bonus diamonds. BGMI reference prices are the current Swag listing's base pack prices (₹75, ₹380, ₹750, ₹1,900, ₹3,800 and ₹7,500 for corresponding listed denominations). Free Fire diamond-specific prices have not been confirmed, so show “Price pending” instead of the old guessed rupee amounts. The owner still needs to confirm that these source BGMI rates are the intended prices for their shop and whether the promotional bonus can actually be fulfilled.
 
-## Pricing and offer
-The existing displayed INR prices are still provisional and must not be represented as validated merchant prices. The owner has asked for an extra 460 with every BGMI pack, but the intended unit is unconfirmed: BGMI sells UC, while Free Fire sells diamonds. Keep the offer unapplied until the owner confirms whether the requested bonus is 460 UC per pack or a different item/quantity. Free Fire price/denominations also require confirmation before removing provisional price indicators.
-
-## Operational boundaries
-The static website has no payment processing, amount-specific QR generation, payment-status verification, order persistence, fulfillment automation, accounts, or customer-data backend. The UPI QR only opens a payment intent to the supplied VPA with no amount embedded. Do not imply affiliation with KRAFTON/BGMI or Garena/Free Fire. No funds are transferred by this project.
+The checkout integrates a scannable, amount-free UPI QR generated for the user-provided VPA `suraj41999@fam`, with a visible/copyable payee ID and a warning to verify recipient and amount. This is a payment intent only: the static site has no payment confirmation, order storage, fulfillment automation, or merchant reconciliation. Until pack prices, offer terms and fulfillment are confirmed, do not present checkout as fully live. BGMI/Free Fire brand names are descriptive only; the site is not affiliated with their owners.
